@@ -1,0 +1,17 @@
+{
+  "name": "શાળા ફી વ્યવસ્થાપન",
+  "short_name": "શાળા ફી",
+  "description": "શાળાની ફી વસૂલાત, બાકી ફી અને અહેવાલ",
+  "lang": "gu",
+  "start_url": "./?launch=app",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#1e3a8a",
+  "theme_color": "#1e3a8a",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

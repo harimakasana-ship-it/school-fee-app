@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>શાળા ફી વ્યવસ્થાપન</title>
+<meta name="theme-color" content="#1e3a8a">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="શાળા ફી">
+<style>
+  *{box-sizing:border-box} body{margin:0;min-height:100vh;font-family:"Noto Sans Gujarati","Shruti",system-ui,sans-serif;background:linear-gradient(#1e3a8a,#2563eb);color:#0f172a;display:flex;align-items:center;justify-content:center;padding:20px}
+  .card{background:#fff;border-radius:22px;max-width:420px;width:100%;padding:28px 22px;text-align:center;box-shadow:0 18px 40px rgba(0,0,0,.25)}
+  img{width:96px;height:96px;border-radius:22px} h1{font-size:22px;margin:14px 0 4px} p{color:#475569;line-height:1.6;margin:8px 0}
+  .btn{display:block;width:100%;border:0;border-radius:14px;padding:16px;font-size:19px;font-weight:700;margin-top:14px;cursor:pointer;text-decoration:none;font-family:inherit}
+  .go{background:#047857;color:#fff} .inst{background:#1e3a8a;color:#fff} .hide{display:none}
+  .steps{text-align:left;background:#f1f5f9;border-radius:12px;padding:12px 14px;margin-top:16px;font-size:15px}
+  .steps b{color:#1e3a8a}
+</style>
+</head>
+<body>
+<div class="card">
+  <img src="icon-192.png" alt="">
+  <h1>શાળા ફી વ્યવસ્થાપન</h1>
+  <p id="msg">મોબાઇલમાં એપ તરીકે ઇન્સ્ટોલ કરો — પછી હોમ સ્ક્રીન પરના આઇકોનથી સીધી ખુલશે.</p>
+  <button class="btn inst hide" id="install">📲 એપ ઇન્સ્ટોલ કરો</button>
+  <a class="btn go" id="open" href="https://script.google.com/macros/s/AKfycbxIwmZoi766fmHPabFtT1Wt4dNnDDavUgkx1VocfoR97wbInYZ5klTJWAPCrVSFBdlI/exec">▶ એપ ખોલો</a>
+  <div class="steps" id="android">
+    <b>Android (Chrome):</b> ઉપર જમણે <b>⋮</b> મેનુ → <b>"Add to Home screen" / "Install app"</b> → <b>Install</b>.
+  </div>
+  <div class="steps hide" id="ios">
+    <b>iPhone (Safari):</b> નીચે <b>Share ⬆</b> બટન → <b>"Add to Home Screen"</b> → <b>Add</b>.
+  </div>
+</div>
+<script>
+  var APP = 'https://script.google.com/macros/s/AKfycbxIwmZoi766fmHPabFtT1Wt4dNnDDavUgkx1VocfoR97wbInYZ5klTJWAPCrVSFBdlI/exec';
+  var standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+  if (standalone || /[?&]launch=app/.test(location.search)) {
+    document.getElementById('msg').textContent = 'એપ ખુલી રહી છે…';
+    location.replace(APP);
+  }
+  if (/iphone|ipad|ipod/i.test(navigator.userAgent)) {
+    document.getElementById('ios').classList.remove('hide');
+    document.getElementById('android').classList.add('hide');
+  }
+  var deferred = null;
+  addEventListener('beforeinstallprompt', function (e) {
+    e.preventDefault(); deferred = e;
+    document.getElementById('install').classList.remove('hide');
+  });
+  document.getElementById('install').onclick = function () {
+    if (!deferred) return;
+    deferred.prompt();
+    deferred.userChoice.then(function () { deferred = null; document.getElementById('install').classList.add('hide'); });
+  };
+  addEventListener('appinstalled', function () {
+    document.getElementById('msg').textContent = '✅ ઇન્સ્ટોલ થઈ ગઈ! હવે હોમ સ્ક્રીન પરના "શાળા ફી" આઇકોનથી ખોલો.';
+  });
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
+</script>
+</body>
+</html>
